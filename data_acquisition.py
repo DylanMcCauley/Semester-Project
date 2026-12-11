@@ -15,10 +15,6 @@ headers = {"Content-type": "application/json"}
 
 # BLS series IDs
 series_ids = [
-    "CES3000000001",  # Manufacturing
-    "CES5000000001",  # Information
-    "CES7000000001",  # Leisure and Hospitality
-    "CES5500000001",  # Financial Activities
     "CES0000000001",  # Total Nonfarm Employment
     "LNS14000000",    # Unemployment Rate
     "CUSR0000SA0"     # Consumer Price Index
@@ -67,3 +63,22 @@ for start, end in date_ranges:
 
     else:
         print("Error:", json_data["message"])
+
+# BLS series IDs and dataset names
+series_names = {
+    "CES0000000001": "Total Nonfarm Employment",
+    "LNS14000000": "Unemployment Rate",
+    "CUSR0000SA0": "Consumer Price Index"
+}
+
+series_ids = list(series_names.keys())
+
+# Save dataset names as metadata
+with open("data/raw/series_names.json", "w") as file:
+    json.dump(series_names, file, indent=4)
+
+print(
+    series["seriesID"],
+    series_names[series["seriesID"]],
+    len(series["data"])
+)
