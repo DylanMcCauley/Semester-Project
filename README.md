@@ -1,21 +1,14 @@
-# Analyzing U.S. Employment and Unemployment Trends
+# Unite States Economic Trends: 2000-2025
 
 ## Project Overview
 
-The goal of this projects is to use publicly available data from the Bureau of Labor Statistics (BLS), to explore trends in the labor market in the United States from 2000 to 2025. There will be three indicators that I will work with; unemployment rate, labor force participation rate, and total employment level.
+The goal of this project is to examine economic trends in the United States between 2000 and 2025 using data acquired from the BLS public API
 
-The primary objective of this project is to demonstrate the complete data processing workflow, including API data acquisition, JSON parsing, data cleaning, database querying, and data visualization.
+The project will focus on three major economic indicators including the unemployment rate, Consumer Price Index (CPI), and total nonfarm employment. These indicators are used to examine the changes in economic conditions, relationships between inflation and the performance of the labor market, and periods of economic recession.
 
 ## Guiding Question
 
-How have unemployment, employment, and labor force participation changed in the United States between 2000 and 2025?
-
-### Supporting Questions
-
-- Which years experienced the highest and lowest unemployment rates?
-- How has labor force participation changed over time?
-- How much has total employment changed since 2000?
-- What relationships exist between the three labor market indicators?
+How have inflation, unemployment, and total nonfarm employment changed in the United States between 2000 and 2025, particularly during periods of economic recession and recovery?
 
 ## Data Source
 
@@ -32,45 +25,87 @@ All data is acquired through the Bureau of Labor Statistics Public Data API.
 | Series ID | Description | Units |
 |---|---|---|
 | LNS14000000 | Unemployment Rate | Percent |
-| LNS11300000 | Labor Force Participation Rate | Percent |
+| Consumer Price Index | CUSR0000SA0 | Index (1982–1984 = 100) |
 | LNS12000000 | Employment Level | Thousands of people |
 
 All three data series are seasonally adjusted.
+
+## Repository Structure
+
+    Semester-Project/
+    ├── data/
+    │   ├── raw/
+    │   └── processed/
+    ├── data_acquisition.py
+    ├── data_cleaning.ipynb
+    ├── analysis.ipynb
+    ├── .gitignore
+    └── README.md
+
+### File Descriptions
+
+- `data_acquisition.py`: Retrieves economic data from 
+  the BLS API and saves the original JSON responses.
+
+- `data_cleaning.ipynb`: Converts raw JSON data into a 
+  structured dataset, applies regular expressions, 
+  validates observations, and exports cleaned CSV data.
+
+- `analysis.ipynb`: Performs SQL queries using DuckDB, 
+  statistical analysis using Pandas, and data 
+  visualization using Matplotlib.
+
+- `data/raw/`: Contains the original API responses.
+
+- `data/processed/`: Contains structured and cleaned 
+  CSV files used for analysis.
 
 ## Project Workflow
 
 ### 1. Data Acquisition
 
-Python and the requests library are used to retrieve historical data from the BLS API. API requests are divided into three date ranges to accommodate API limitations. The original JSON responses are saved in the `data/raw/` directory.
+Python and the Requests library are used to retrieve 
+monthly economic observations from the BLS public API. 
+The data is collected in multiple date ranges to 
+accommodate API limitations and stored in JSON format.
 
-### 2. Data Cleaning
+### 2. Data Cleaning and Preparation
 
-The raw JSON files will be parsed and transformed into structured datasets. Regular expressions will be used to validate series identifiers and monthly period codes. Dates and numeric values will be converted into appropriate formats, and the data will be checked for missing or duplicate observations.
+The raw JSON data is converted into a Pandas DataFrame 
+and cleaned to prepare it for analysis.
 
-### 3. Data Storage
+The cleaning process includes:
 
-The cleaned data will be exported into CSV files and stored in the `data/processed/` directory. DuckDB will be used to query and analyze the structured datasets.
+- Selecting relevant variables.
+- Validating economic series names.
+- Using regular expressions to extract valid months.
+- Converting observations into standardized dates.
+- Converting economic values into numeric data types.
+- Checking for missing and duplicate observations.
+- Exporting the cleaned dataset into CSV format.
 
-### 4. Data Analysis
+### 3. SQL Analysis
 
-SQL and Pandas will be used to explore the cleaned data. The analysis will include:
+DuckDB is used to query and analyze the cleaned economic 
+data. SQL operations are used to aggregate observations, 
+calculate descriptive statistics, compare economic 
+periods, and examine historical trends.
 
-- Annual averages of labor market indicators.
-- Maximum and minimum unemployment rates.
-- Percentage changes in employment over time.
-- Comparisons between labor market indicators.
-- SQL JOIN and GROUP BY operations.
+### 4. Pandas Analysis
 
+Pandas is used to restructure the dataset and perform 
+additional statistical analysis.
 
+The analysis includes calculating year-over-year 
+inflation, employment growth, descriptive statistics, 
+and correlations between economic indicators.
 
-## Course Information
+### 5. Data Visualization
 
-**Author:** Dylan McCauley
+Matplotlib is used to visualize historical economic 
+trends and relationships between economic indicators.
 
-**Course:** DS-230: Data Centric Programming
+The visualizations help identify changes in economic 
+conditions during recessions, recoveries, and periods 
+of elevated inflation.
 
-**Institution:** Coe College
-
-**Semester:** Fall 2026
-
-**Project Option:** Option 3 – Exploring Economic Sector Trends
