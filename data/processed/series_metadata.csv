@@ -1,0 +1,4 @@
+series_name,series_id,units,frequency
+Unemployment Rate,LNS14000000,Percent,Monthly
+Consumer Price Index,CUSR0000SA0,Index (1982-1984 = 100),Monthly
+Total Nonfarm Employment,CES0000000001,Thousands of Jobs,Monthly
